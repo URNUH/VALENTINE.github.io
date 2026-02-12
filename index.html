@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine QR Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e8 100%);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1493;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        #qrcode {
+            display: inline-block;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            margin: 15px 0;
+            border: 3px solid #ff1493;
+        }
+
+        .download-btn {
+            font-size: 16px;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #ff1493;
+            color: white;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 15px;
+            color: #ff1493;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💕 Valentine QR Code 💕</h1>
+    <p>Энэ QR кодыг скан хийгээд Valentine картаа харна уу!</p>
+
+    <div id="qrcode"></div>
+
+    <div>
+        <button class="download-btn" onclick="downloadQR()">📥 QR код татах</button>
+    </div>
+
+    <div class="instructions">
+        📱 Утасныхаа камераар QR кодыг уншина уу
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    // QR кодыг энэ линк рүү хандуулах
+    const qrText = "https://urnuh.github.io/1Valentine.github.io/";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: qrText,
+        width: 250,
+        height: 250,
+        colorDark: "#ff1493",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // QR кодыг татаж авах функц
+    function downloadQR() {
+        const canvas = document.querySelector('#qrcode canvas');
+        if (canvas) {
+            const link = document.createElement('a');
+            link.download = 'valentine-qr-code.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        } else {
+            alert("QR код үүсгээгдээгүй байна!");
+        }
+    }
+</script>
+
+</body>
+</html>
